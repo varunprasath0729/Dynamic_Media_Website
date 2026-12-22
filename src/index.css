@@ -1,0 +1,343 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pure-white: #ffffff;
+  --color-ice-bg: #f4f7fc;
+  --color-brand-navy: #0b1f3a;
+  --color-royal-blue: #2563eb;
+  --color-sky-accent: #0ea5e9;
+  --color-brand-gold: #f5b93b;
+  --color-slate-body: #475569;
+
+  --font-display: "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #0b1f3a;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    color-scheme: light;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #ffffff;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2.5px solid #2563eb;
+    outline-offset: 2px;
+  }
+}
+
+/* Crisp light architectural grid with radial fade */
+.bg-light-grid {
+  background-image:
+    linear-gradient(to right, rgba(37, 99, 235, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.065) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.mask-radial-fade {
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 35%, transparent 100%);
+}
+
+/* Elevated clean white agency card */
+.agency-card {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow:
+    0 1px 2px rgba(11, 31, 58, 0.04),
+    0 14px 36px -20px rgba(37, 99, 235, 0.14);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms ease,
+    box-shadow 280ms ease;
+}
+
+.agency-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(37, 99, 235, 0.28);
+  box-shadow:
+    0 4px 10px rgba(11, 31, 58, 0.05),
+    0 24px 48px -20px rgba(37, 99, 235, 0.26);
+}
+
+/* Featured royal-blue-tinted card */
+.agency-card-featured {
+  background: linear-gradient(155deg, #ffffff 0%, #f0f6ff 55%, #fff9ec 100%);
+  border: 1.5px solid rgba(37, 99, 235, 0.32);
+  box-shadow:
+    0 2px 6px rgba(37, 99, 235, 0.06),
+    0 22px 52px -20px rgba(37, 99, 235, 0.24);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms ease,
+    box-shadow 280ms ease;
+}
+
+.agency-card-featured:hover {
+  transform: translateY(-7px);
+  border-color: rgba(37, 99, 235, 0.55);
+  box-shadow:
+    0 6px 14px rgba(37, 99, 235, 0.1),
+    0 28px 60px -18px rgba(37, 99, 235, 0.32);
+}
+
+/* Frosted white glass pill */
+.glass-white {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 14px 35px -16px rgba(11, 31, 58, 0.2);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Primary vivid gradient CTA button */
+.btn-primary {
+  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+  background-size: 160% 160%;
+  color: #ffffff;
+  box-shadow: 0 14px 30px -12px rgba(37, 99, 235, 0.55);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease,
+    background-position 350ms ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2.5px);
+  background-position: 100% 50%;
+  box-shadow: 0 18px 36px -12px rgba(14, 165, 233, 0.6);
+}
+
+.btn-primary:active {
+  transform: translateY(0px);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #ffd43b 0%, #f5b93b 100%);
+  color: #0b1f3a;
+  box-shadow: 0 14px 30px -12px rgba(245, 185, 59, 0.55);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease,
+    filter 220ms ease;
+}
+
+.btn-gold:hover {
+  transform: translateY(-2.5px);
+  filter: brightness(1.03);
+  box-shadow: 0 18px 38px -12px rgba(245, 185, 59, 0.68);
+}
+
+/* Animated gradient headline text */
+.text-gradient-brand {
+  background: linear-gradient(110deg, #0b1f3a 0%, #2563eb 42%, #0ea5e9 75%, #2563eb 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-shift 6s ease-in-out infinite;
+}
+
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 100% center;
+  }
+}
+
+/* Soft drifting aurora blobs */
+@keyframes aurora-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(34px, -26px, 0) scale(1.1);
+  }
+}
+
+.animate-aurora-1 {
+  animation: aurora-drift 11s ease-in-out infinite;
+}
+
+.animate-aurora-2 {
+  animation: aurora-drift 14s ease-in-out infinite reverse;
+}
+
+/* Floating DM logo centerpiece (guaranteed smooth GPU keyframes) */
+@keyframes float-3d {
+  0%, 100% {
+    transform: translate3d(0, -10px, 0) rotateX(4deg) rotateY(-5deg);
+  }
+  50% {
+    transform: translate3d(0, 12px, 0) rotateX(-4deg) rotateY(5deg);
+  }
+}
+
+.animate-float-3d {
+  animation: float-3d 5.5s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+@keyframes float-sm {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+.animate-float-sm {
+  animation: float-sm 3.6s ease-in-out infinite;
+}
+
+@keyframes float-chip-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes float-chip-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 11px, 0);
+  }
+}
+
+.animate-float-a {
+  animation: float-chip-a 4.4s ease-in-out infinite;
+}
+
+.animate-float-b {
+  animation: float-chip-b 5s ease-in-out infinite;
+}
+
+.animate-float-c {
+  animation: float-chip-a 5.6s ease-in-out infinite 0.7s;
+}
+
+.animate-float-d {
+  animation: float-chip-b 4.7s ease-in-out infinite 0.4s;
+}
+
+/* Rotating orbital rings */
+@keyframes spin-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-orbit 20s linear infinite;
+}
+
+.animate-spin-reverse {
+  animation: spin-orbit 26s linear infinite reverse;
+}
+
+/* Smooth soft pulse halo */
+@keyframes halo-pulse {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.9;
+  }
+}
+
+.animate-halo-pulse {
+  animation: halo-pulse 4.5s ease-in-out infinite;
+}
+
+/* Infinite marquee for target customer industries */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Subtle pulsing ring around floating WhatsApp button */
+@keyframes wa-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.animate-wa-pulse {
+  animation: wa-pulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.perspective-stage {
+  perspective: 1100px;
+}
+
+/* Entrance fade-up utility for above-the-fold hero elements */
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-enter {
+  animation: hero-enter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-delay-1 {
+  animation-delay: 0.08s;
+}
+
+.hero-delay-2 {
+  animation-delay: 0.16s;
+}
+
+.hero-delay-3 {
+  animation-delay: 0.24s;
+}
+
+.hero-delay-4 {
+  animation-delay: 0.32s;
+}
