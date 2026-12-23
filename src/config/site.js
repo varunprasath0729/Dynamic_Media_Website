@@ -16,8 +16,8 @@ export const siteConfig = {
   // Replace these placeholders with your actual details:
   founderName: '[Your Name]',
   founderRole: 'Founder & Digital Marketing Specialist',
-  whatsappDisplay: '[Your Number]',
-  whatsappNumber: '', // Example: '919876543210' (digits only, with country code)
+  whatsappDisplay: '+91 94878 48316',
+  whatsappNumber: '919487848316',
   emailDisplay: '[Your Email]',
   emailAddress: '', // Example: 'hello@dynamicmedia.in'
   instagramDisplay: '[Your Instagram Link]',
