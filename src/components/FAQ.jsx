@@ -14,16 +14,15 @@ export default function FAQ() {
   return (
     <section
       id="faq"
-      className="relative overflow-hidden bg-[#FFFFFF] py-20 sm:py-24 lg:py-28"
+      className="relative bg-[#F8FAFC] py-20 sm:py-24 lg:py-28"
     >
-      <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <Reveal className="text-center">
-          <span className="inline-flex items-center rounded-full border border-[#2563EB]/20 bg-[#EFF6FF] px-4 py-1.5 text-xs font-bold tracking-wider text-[#2563EB] uppercase">
+          <span className="inline-flex items-center rounded-full bg-[#E0F2FE] px-4 py-1.5 text-xs font-bold tracking-wider text-[#0369A1] uppercase">
             FAQ
           </span>
-          <h2 className="mt-4 font-display text-3xl font-extrabold text-[#0B1F3A] sm:text-4xl lg:text-[2.75rem]">
-            Frequently Asked{' '}
-            <span className="text-gradient-brand">Questions</span>
+          <h2 className="mt-4 font-display text-3xl font-extrabold text-[#0B1536] sm:text-4xl lg:text-[2.75rem]">
+            Frequently Asked Questions
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[#475569] sm:text-lg">
             Clear answers to common questions before we start working together.
@@ -39,8 +38,10 @@ export default function FAQ() {
             return (
               <Reveal key={item.question} delay={idx * 0.04}>
                 <div
-                  className={`overflow-hidden rounded-3xl transition-all ${
-                    isOpen ? 'agency-card-featured' : 'agency-card'
+                  className={`overflow-hidden rounded-3xl border bg-white transition-all ${
+                    isOpen
+                      ? 'border-[#7C3AED]/35 shadow-[0_14px_34px_-18px_rgba(124,58,237,0.22)]'
+                      : 'border-slate-200/80 shadow-sm hover:border-slate-300'
                   }`}
                 >
                   <h3>
@@ -52,14 +53,14 @@ export default function FAQ() {
                       onClick={() => toggleIndex(idx)}
                       className="flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-5 text-left"
                     >
-                      <span className="font-display text-base font-bold text-[#0B1F3A] sm:text-lg">
+                      <span className="font-display text-base font-bold text-[#0B1536] sm:text-lg">
                         {item.question}
                       </span>
                       <span
                         className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors ${
                           isOpen
-                            ? 'bg-[#FFD43B] text-[#0B1F3A]'
-                            : 'bg-[#EFF6FF] text-[#2563EB]'
+                            ? 'bg-[#FFD43B] text-[#0B1536]'
+                            : 'bg-[#EDE9FE] text-[#6D28D9]'
                         }`}
                         aria-hidden="true"
                       >
@@ -83,7 +84,7 @@ export default function FAQ() {
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                       >
-                        <div className="border-t border-slate-200/80 px-6 pb-5 pt-4 text-sm leading-relaxed text-[#475569] sm:text-base">
+                        <div className="border-t border-slate-100 px-6 pb-5 pt-4 text-sm leading-relaxed text-[#475569] sm:text-base">
                           {item.answer}
                         </div>
                       </motion.div>

@@ -28,7 +28,7 @@ export default function LegalModal({ type, onClose }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-[80] flex items-center justify-center bg-[#0B1F3A]/60 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-[#0B1536]/65 p-4 backdrop-blur-sm"
           onClick={onClose}
           role="dialog"
           aria-modal="true"
@@ -62,7 +62,7 @@ export default function LegalModal({ type, onClose }) {
             <div className="mt-6 space-y-5">
               {doc.sections.map((section) => (
                 <div key={section.heading}>
-                  <h3 className="font-display text-base font-bold text-[#2563EB]">
+                  <h3 className="font-display text-base font-bold text-[#7C3AED]">
                     {section.heading}
                   </h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">

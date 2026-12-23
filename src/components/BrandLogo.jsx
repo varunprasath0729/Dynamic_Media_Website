@@ -1,8 +1,8 @@
-import dmMark from '../assets/dm-logo-mark.png'
+import dmMarkLight from '../assets/dm-logo-mark-light.png'
 import dmFullLight from '../assets/dm-logo-full-light.png'
 
 export default function BrandLogo({ variant = 'nav', size = 'md' }) {
-  // Footer uses the crisp white + gold DM lockup directly on the deep navy footer
+  // Footer displays the full white + gold DM lockup on the midnight navy footer
   if (variant === 'footer' || variant === 'light') {
     return (
       <span className="inline-flex items-center">
@@ -15,23 +15,23 @@ export default function BrandLogo({ variant = 'nav', size = 'md' }) {
     )
   }
 
-  // Light navbar uses the user's original dark-navy + gold DM monogram with smooth float
-  const markSize = size === 'sm' ? 'h-9 w-9' : 'h-10 w-10 sm:h-11 sm:w-11'
+  // Deep navy header pairs the crisp white + gold DM monogram with bold white typography
+  const markSize = size === 'sm' ? 'h-8 w-8' : 'h-9 w-9 sm:h-10 sm:w-10'
   const textSize = size === 'sm' ? 'text-lg' : 'text-xl'
 
   return (
     <span className="inline-flex items-center gap-2.5 select-none">
-      <span className="animate-float-sm inline-flex shrink-0 items-center justify-center rounded-xl border border-slate-200/80 bg-white p-1.5 shadow-[0_8px_20px_-8px_rgba(37,99,235,0.35)]">
+      <span className="inline-flex shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 p-1.5 backdrop-blur-sm">
         <img
-          src={dmMark}
+          src={dmMarkLight}
           alt="Dynamic Media logo mark"
           className={`${markSize} object-contain`}
         />
       </span>
       <span
-        className={`font-display ${textSize} font-bold tracking-tight text-[#0B1F3A]`}
+        className={`font-display ${textSize} font-bold tracking-tight text-white`}
       >
-        Dynamic<span className="text-[#2563EB]">.</span>Media
+        Dynamic<span className="text-[#FFD43B]">.</span>Media
       </span>
     </span>
   )

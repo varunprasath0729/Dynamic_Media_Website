@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { ArrowRight, Menu, X } from 'lucide-react'
 import BrandLogo from './BrandLogo'
 import { navLinks } from '../data/content'
 
@@ -53,14 +53,14 @@ export default function Navbar({ onGetStarted }) {
     <header
       className={`sticky top-0 z-50 w-full transition-all duration-300 ${
         scrolled
-          ? 'border-b border-slate-200/80 bg-white/90 shadow-[0_12px_36px_-20px_rgba(11,31,58,0.18)] backdrop-blur-xl'
-          : 'border-b border-slate-100 bg-white/80 backdrop-blur-md'
+          ? 'border-b border-white/10 bg-[#0B1536]/95 shadow-[0_14px_34px_-16px_rgba(7,16,41,0.55)] backdrop-blur-xl'
+          : 'border-b border-white/[0.06] bg-[#0B1536]'
       }`}
     >
-      {/* Animated scroll progress line */}
+      {/* Subtle scroll progress bar in brand yellow/violet gradient */}
       <motion.div
         style={{ scaleX }}
-        className="h-[3px] origin-left bg-gradient-to-r from-[#2563EB] via-[#0EA5E9] to-[#F5B93B]"
+        className="h-[3px] origin-left bg-gradient-to-r from-[#FFD43B] via-[#38BDF8] to-[#9333EA]"
         aria-hidden="true"
       />
 
@@ -76,7 +76,7 @@ export default function Navbar({ onGetStarted }) {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-1 rounded-full border border-slate-200/80 bg-[#F4F7FC]/90 p-1.5 lg:flex"
+          className="hidden items-center gap-1 lg:flex"
         >
           {navLinks.map((link) => {
             const isActive = activeHref === link.href
@@ -85,21 +85,19 @@ export default function Navbar({ onGetStarted }) {
                 key={link.href}
                 href={link.href}
                 onClick={() => handleLinkClick(link.href)}
-                className={`relative z-10 rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
-                  isActive
-                    ? 'text-white'
-                    : 'text-[#334155] hover:text-[#0B1F3A]'
+                className={`relative px-3.5 py-2 text-sm font-medium transition-colors ${
+                  isActive ? 'text-[#FFD43B]' : 'text-slate-200 hover:text-white'
                 }`}
               >
+                {link.label}
                 {isActive && (
                   <motion.span
-                    layoutId="nav-active-pill"
-                    transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-                    className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] shadow-[0_6px_16px_-6px_rgba(37,99,235,0.65)]"
+                    layoutId="nav-yellow-underline"
+                    transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                    className="absolute bottom-0.5 left-3.5 right-3.5 h-[2.5px] rounded-full bg-[#FFD43B]"
                     aria-hidden="true"
                   />
                 )}
-                {link.label}
               </a>
             )
           })}
@@ -112,10 +110,10 @@ export default function Navbar({ onGetStarted }) {
               e.preventDefault()
               onGetStarted?.()
             }}
-            className="btn-primary inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-semibold"
+            className="btn-gold inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-bold"
           >
             Get Started
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
 
@@ -125,7 +123,7 @@ export default function Navbar({ onGetStarted }) {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-[#F4F7FC] text-[#0B1F3A] transition-colors hover:border-[#2563EB]/40 hover:text-[#2563EB] lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white transition-colors hover:border-[#FFD43B]/60 hover:text-[#FFD43B] lg:hidden"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -140,7 +138,7 @@ export default function Navbar({ onGetStarted }) {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-slate-200 bg-white lg:hidden"
+            className="overflow-hidden border-t border-white/10 bg-[#0B1536] lg:hidden"
           >
             <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-5 sm:px-6">
               {navLinks.map((link) => {
@@ -152,8 +150,8 @@ export default function Navbar({ onGetStarted }) {
                     onClick={() => handleLinkClick(link.href)}
                     className={`rounded-xl px-4 py-3 text-base font-medium transition-colors ${
                       isActive
-                        ? 'bg-[#2563EB] text-white'
-                        : 'text-[#0B1F3A] hover:bg-[#F4F7FC]'
+                        ? 'bg-white/10 text-[#FFD43B]'
+                        : 'text-slate-200 hover:bg-white/[0.06] hover:text-white'
                     }`}
                   >
                     {link.label}
@@ -167,10 +165,10 @@ export default function Navbar({ onGetStarted }) {
                   setMobileOpen(false)
                   onGetStarted?.()
                 }}
-                className="btn-primary mt-3 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold"
+                className="btn-gold mt-3 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-bold"
               >
                 Get Started
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
           </motion.nav>

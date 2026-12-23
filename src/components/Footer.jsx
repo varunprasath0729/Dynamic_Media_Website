@@ -10,7 +10,7 @@ export default function Footer({ onOpenLegal, onSelectService }) {
   )
 
   return (
-    <footer className="bg-[#0B1F3A] text-white">
+    <footer className="bg-[#0B1536] text-white">
       <div className="mx-auto max-w-7xl px-4 pb-10 pt-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 border-b border-white/15 pb-12 sm:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
@@ -33,7 +33,7 @@ export default function Footer({ onOpenLegal, onSelectService }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Dynamic Media on Instagram"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white transition-all hover:border-[#FFD43B] hover:bg-[#FFD43B] hover:text-[#0B1F3A]"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white transition-all hover:border-[#FFD43B] hover:bg-[#FFD43B] hover:text-[#0B1536]"
                 >
                   <InstagramIcon className="h-5 w-5" />
                 </a>
@@ -42,7 +42,7 @@ export default function Footer({ onOpenLegal, onSelectService }) {
                   href="#contact"
                   aria-label="Instagram contact details"
                   title={`Instagram: ${siteConfig.instagramDisplay}`}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white transition-all hover:border-[#FFD43B] hover:bg-[#FFD43B] hover:text-[#0B1F3A]"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white transition-all hover:border-[#FFD43B] hover:bg-[#FFD43B] hover:text-[#0B1536]"
                 >
                   <InstagramIcon className="h-5 w-5" />
                 </a>
@@ -53,7 +53,7 @@ export default function Footer({ onOpenLegal, onSelectService }) {
                 {...(waHref ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 aria-label="Dynamic Media on WhatsApp"
                 title={`WhatsApp: ${siteConfig.whatsappDisplay}`}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white transition-all hover:border-[#FFD43B] hover:bg-[#FFD43B] hover:text-[#0B1F3A]"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white transition-all hover:border-[#FFD43B] hover:bg-[#FFD43B] hover:text-[#0B1536]"
               >
                 <WhatsAppIcon className="h-5 w-5" />
               </a>
@@ -114,7 +114,7 @@ export default function Footer({ onOpenLegal, onSelectService }) {
             </h3>
             <ul className="mt-4 space-y-3 text-sm text-slate-300">
               <li className="flex items-start gap-2.5">
-                <WhatsAppIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#FFD43B]" aria-hidden="true" />
+                <WhatsAppIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#4ADE80]" aria-hidden="true" />
                 <span>WhatsApp: {siteConfig.whatsappDisplay}</span>
               </li>
               <li className="flex items-start gap-2.5">
@@ -122,11 +122,11 @@ export default function Footer({ onOpenLegal, onSelectService }) {
                 <span>Email: {siteConfig.emailDisplay}</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <InstagramIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#FFD43B]" aria-hidden="true" />
+                <InstagramIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#F472B6]" aria-hidden="true" />
                 <span>Instagram: {siteConfig.instagramDisplay}</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#FFD43B]" aria-hidden="true" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#38BDF8]" aria-hidden="true" />
                 <span>{siteConfig.location}</span>
               </li>
             </ul>

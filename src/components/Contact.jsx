@@ -141,46 +141,35 @@ export default function Contact({ selectedService, onServiceChange }) {
   }
 
   const inputBase =
-    'w-full rounded-2xl border bg-[#F4F7FC]/70 px-4 py-3 text-sm text-[#0B1F3A] placeholder:text-[#94A3B8] transition-colors focus:border-[#2563EB] focus:bg-white focus:outline-none sm:text-[0.95rem]'
+    'w-full rounded-2xl border bg-[#F8FAFC] px-4 py-3 text-sm text-[#0B1536] placeholder:text-[#94A3B8] transition-colors focus:border-[#7C3AED] focus:bg-white focus:outline-none sm:text-[0.95rem]'
 
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-gradient-to-b from-[#F4F7FC] via-[#FFFFFF] to-[#F4F7FC] py-20 sm:py-24 lg:py-28"
+      className="relative bg-[#FFFFFF] py-20 sm:py-24 lg:py-28"
     >
-      <div
-        className="animate-aurora-1 pointer-events-none absolute -left-24 bottom-12 h-80 w-80 rounded-full bg-[#2563EB]/12 blur-[110px]"
-        aria-hidden="true"
-      />
-      <div
-        className="animate-aurora-2 pointer-events-none absolute -right-20 top-10 h-80 w-80 rounded-full bg-[#FFD43B]/18 blur-[110px]"
-        aria-hidden="true"
-      />
-      <div
-        className="bg-light-grid mask-radial-fade pointer-events-none absolute inset-0 opacity-65"
-        aria-hidden="true"
-      />
-
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center rounded-full border border-[#F5B93B]/50 bg-[#FEF9E7] px-4 py-1.5 text-xs font-bold tracking-wider text-[#92400E] uppercase">
-            Contact Us
-          </span>
-          <h2 className="mt-5 font-display text-3xl font-extrabold text-[#0B1F3A] sm:text-4xl lg:text-[2.75rem]">
-            Let&apos;s Grow Your{' '}
-            <span className="text-gradient-brand">Business Together</span>
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#475569] sm:text-lg">
-            Ready to improve your online presence? Get in touch for a free
-            initial business check-up.
-          </p>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Bold Blue → Electric Purple CTA banner matching uploaded reference */}
+        <Reveal>
+          <div className="bg-banner-gradient overflow-hidden rounded-[2rem] px-7 py-10 text-center text-white shadow-[0_24px_60px_-24px_rgba(67,56,202,0.55)] sm:px-12 sm:py-12">
+            <span className="inline-flex items-center rounded-full bg-white/15 px-4 py-1 text-xs font-bold tracking-wider text-[#FFD43B] uppercase backdrop-blur-sm">
+              Contact Us
+            </span>
+            <h2 className="mt-4 font-display text-3xl font-extrabold text-white sm:text-4xl lg:text-[2.6rem]">
+              Let&apos;s Grow Your Business Together
+            </h2>
+            <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
+              Ready to improve your online presence? Get in touch for a free
+              initial business check-up.
+            </p>
+          </div>
         </Reveal>
 
-        <div className="mt-14 grid gap-8 lg:grid-cols-12 lg:items-start">
+        <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-start">
           {/* Contact Information Column */}
           <Reveal className="lg:col-span-5">
             <div className="agency-card rounded-[2rem] p-7 sm:p-9">
-              <h3 className="font-display text-2xl font-extrabold text-[#0B1F3A]">
+              <h3 className="font-display text-2xl font-extrabold text-[#0B1536]">
                 Direct Contact
               </h3>
               <p className="mt-2.5 text-sm leading-relaxed text-[#475569] sm:text-[0.95rem]">
@@ -190,8 +179,8 @@ export default function Contact({ selectedService, onServiceChange }) {
               </p>
 
               <ul className="mt-7 space-y-4">
-                <li className="flex items-start gap-4 rounded-2xl border border-slate-200/80 bg-[#F4F7FC] p-4">
-                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFD43B] text-[#0B1F3A] shadow-sm">
+                <li className="flex items-start gap-4 rounded-2xl bg-[#F8FAFC] p-4">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#BBF7D0] text-[#15803D]">
                     <WhatsAppIcon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
@@ -208,15 +197,15 @@ export default function Contact({ selectedService, onServiceChange }) {
                         {siteConfig.whatsappDisplay}
                       </a>
                     ) : (
-                      <p className="mt-0.5 text-sm font-bold text-[#0B1F3A]">
+                      <p className="mt-0.5 text-sm font-bold text-[#0B1536]">
                         {siteConfig.whatsappDisplay}
                       </p>
                     )}
                   </div>
                 </li>
 
-                <li className="flex items-start gap-4 rounded-2xl border border-slate-200/80 bg-[#F4F7FC] p-4">
-                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#2563EB] to-[#0EA5E9] text-white shadow-sm">
+                <li className="flex items-start gap-4 rounded-2xl bg-[#F8FAFC] p-4">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E0F2FE] text-[#0369A1]">
                     <Mail className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
@@ -231,15 +220,15 @@ export default function Contact({ selectedService, onServiceChange }) {
                         {siteConfig.emailDisplay}
                       </a>
                     ) : (
-                      <p className="mt-0.5 text-sm font-bold text-[#0B1F3A]">
+                      <p className="mt-0.5 text-sm font-bold text-[#0B1536]">
                         {siteConfig.emailDisplay}
                       </p>
                     )}
                   </div>
                 </li>
 
-                <li className="flex items-start gap-4 rounded-2xl border border-slate-200/80 bg-[#F4F7FC] p-4">
-                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0B1F3A] text-white shadow-sm">
+                <li className="flex items-start gap-4 rounded-2xl bg-[#F8FAFC] p-4">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FCE7F3] text-[#BE185D]">
                     <InstagramIcon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
@@ -256,29 +245,29 @@ export default function Contact({ selectedService, onServiceChange }) {
                         {siteConfig.instagramDisplay}
                       </a>
                     ) : (
-                      <p className="mt-0.5 text-sm font-bold text-[#0B1F3A]">
+                      <p className="mt-0.5 text-sm font-bold text-[#0B1536]">
                         {siteConfig.instagramDisplay}
                       </p>
                     )}
                   </div>
                 </li>
 
-                <li className="flex items-start gap-4 rounded-2xl border border-slate-200/80 bg-[#F4F7FC] p-4">
-                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB] shadow-sm">
+                <li className="flex items-start gap-4 rounded-2xl bg-[#F8FAFC] p-4">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FEF08A] text-[#0B1536]">
                     <MapPin className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>
                     <p className="text-xs font-bold tracking-wider text-[#64748B] uppercase">
                       Location
                     </p>
-                    <p className="mt-0.5 text-sm font-bold text-[#0B1F3A]">
+                    <p className="mt-0.5 text-sm font-bold text-[#0B1536]">
                       {siteConfig.location}
                     </p>
                   </div>
                 </li>
               </ul>
 
-              <div className="mt-6 rounded-2xl border border-blue-100 bg-[#EFF6FF] p-4 text-xs leading-relaxed text-[#1E3A8A]">
+              <div className="mt-6 rounded-2xl bg-[#EDE9FE]/70 p-4 text-xs leading-relaxed text-[#4C1D95]">
                 <span className="font-bold">How form submission works:</span>{' '}
                 Your enquiry is formatted into a pre-filled WhatsApp message on
                 your device so you can review and send it directly.
@@ -291,15 +280,15 @@ export default function Contact({ selectedService, onServiceChange }) {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="agency-card-featured rounded-[2rem] p-7 sm:p-9"
+              className="agency-card rounded-[2rem] p-7 sm:p-9"
             >
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="contact-fullName"
-                    className="mb-1.5 block text-sm font-semibold text-[#0B1F3A]"
+                    className="mb-1.5 block text-sm font-semibold text-[#0B1536]"
                   >
-                    Full Name <span className="text-[#2563EB]">*</span>
+                    Full Name <span className="text-[#7C3AED]">*</span>
                   </label>
                   <input
                     id="contact-fullName"
@@ -324,9 +313,9 @@ export default function Contact({ selectedService, onServiceChange }) {
                 <div>
                   <label
                     htmlFor="contact-businessName"
-                    className="mb-1.5 block text-sm font-semibold text-[#0B1F3A]"
+                    className="mb-1.5 block text-sm font-semibold text-[#0B1536]"
                   >
-                    Business Name <span className="text-[#2563EB]">*</span>
+                    Business Name <span className="text-[#7C3AED]">*</span>
                   </label>
                   <input
                     id="contact-businessName"
@@ -350,9 +339,9 @@ export default function Contact({ selectedService, onServiceChange }) {
                 <div>
                   <label
                     htmlFor="contact-businessCategory"
-                    className="mb-1.5 block text-sm font-semibold text-[#0B1F3A]"
+                    className="mb-1.5 block text-sm font-semibold text-[#0B1536]"
                   >
-                    Business Category <span className="text-[#2563EB]">*</span>
+                    Business Category <span className="text-[#7C3AED]">*</span>
                   </label>
                   <input
                     id="contact-businessCategory"
@@ -376,9 +365,9 @@ export default function Contact({ selectedService, onServiceChange }) {
                 <div>
                   <label
                     htmlFor="contact-phone"
-                    className="mb-1.5 block text-sm font-semibold text-[#0B1F3A]"
+                    className="mb-1.5 block text-sm font-semibold text-[#0B1536]"
                   >
-                    Phone Number <span className="text-[#2563EB]">*</span>
+                    Phone Number <span className="text-[#7C3AED]">*</span>
                   </label>
                   <input
                     id="contact-phone"
@@ -403,9 +392,9 @@ export default function Contact({ selectedService, onServiceChange }) {
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="mb-1.5 block text-sm font-semibold text-[#0B1F3A]"
+                    className="mb-1.5 block text-sm font-semibold text-[#0B1536]"
                   >
-                    Email Address <span className="text-[#2563EB]">*</span>
+                    Email Address <span className="text-[#7C3AED]">*</span>
                   </label>
                   <input
                     id="contact-email"
@@ -430,9 +419,9 @@ export default function Contact({ selectedService, onServiceChange }) {
                 <div>
                   <label
                     htmlFor="contact-service"
-                    className="mb-1.5 block text-sm font-semibold text-[#0B1F3A]"
+                    className="mb-1.5 block text-sm font-semibold text-[#0B1536]"
                   >
-                    Service Required <span className="text-[#2563EB]">*</span>
+                    Service Required <span className="text-[#7C3AED]">*</span>
                   </label>
                   <select
                     id="contact-service"
@@ -453,7 +442,7 @@ export default function Contact({ selectedService, onServiceChange }) {
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="contact-budget"
-                    className="mb-1.5 block text-sm font-semibold text-[#0B1F3A]"
+                    className="mb-1.5 block text-sm font-semibold text-[#0B1536]"
                   >
                     Estimated Budget{' '}
                     <span className="font-normal text-[#64748B]">(optional)</span>
@@ -472,9 +461,9 @@ export default function Contact({ selectedService, onServiceChange }) {
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="contact-message"
-                    className="mb-1.5 block text-sm font-semibold text-[#0B1F3A]"
+                    className="mb-1.5 block text-sm font-semibold text-[#0B1536]"
                   >
-                    Message <span className="text-[#2563EB]">*</span>
+                    Message <span className="text-[#7C3AED]">*</span>
                   </label>
                   <textarea
                     id="contact-message"
@@ -498,7 +487,7 @@ export default function Contact({ selectedService, onServiceChange }) {
 
               <button
                 type="submit"
-                className="btn-primary mt-6 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-7 py-4 text-base font-bold"
+                className="btn-gold mt-6 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-7 py-4 text-base font-bold"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
                 Get My Free Check-up
@@ -508,17 +497,17 @@ export default function Contact({ selectedService, onServiceChange }) {
                 <div
                   role="status"
                   aria-live="polite"
-                  className="mt-6 rounded-2xl border border-blue-200 bg-[#F4F7FC] p-5"
+                  className="mt-6 rounded-2xl border border-violet-200 bg-[#F5F3FF] p-5"
                 >
                   <div className="flex items-start gap-3">
                     <AlertCircle
-                      className="mt-0.5 h-5 w-5 shrink-0 text-[#2563EB]"
+                      className="mt-0.5 h-5 w-5 shrink-0 text-[#7C3AED]"
                       aria-hidden="true"
                     />
                     <div className="flex-1">
                       {preparedEnquiry.launched ? (
                         <>
-                          <p className="font-display text-base font-bold text-[#0B1F3A]">
+                          <p className="font-display text-base font-bold text-[#0B1536]">
                             WhatsApp opened with your enquiry
                           </p>
                           <p className="mt-1 text-sm text-[#475569]">
@@ -529,12 +518,12 @@ export default function Contact({ selectedService, onServiceChange }) {
                         </>
                       ) : (
                         <>
-                          <p className="font-display text-base font-bold text-[#0B1F3A]">
+                          <p className="font-display text-base font-bold text-[#0B1536]">
                             Enquiry message ready — not yet sent
                           </p>
                           <p className="mt-1 text-sm text-[#475569]">
                             A live WhatsApp number has not been configured yet in{' '}
-                            <code className="rounded bg-blue-100 px-1.5 py-0.5 text-xs font-semibold text-[#1E3A8A]">
+                            <code className="rounded bg-violet-100 px-1.5 py-0.5 text-xs font-semibold text-[#5B21B6]">
                               src/config/site.js
                             </code>
                             . Copy your formatted message below, or add your
@@ -543,7 +532,7 @@ export default function Contact({ selectedService, onServiceChange }) {
                         </>
                       )}
 
-                      <pre className="mt-3 max-h-48 overflow-auto whitespace-pre-wrap rounded-xl border border-slate-200 bg-white p-3 font-sans text-xs leading-relaxed text-[#0B1F3A]">
+                      <pre className="mt-3 max-h-48 overflow-auto whitespace-pre-wrap rounded-xl border border-slate-200 bg-white p-3 font-sans text-xs leading-relaxed text-[#0B1536]">
                         {preparedEnquiry.messageText}
                       </pre>
 
@@ -562,11 +551,11 @@ export default function Contact({ selectedService, onServiceChange }) {
                         <button
                           type="button"
                           onClick={handleCopyMessage}
-                          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-[#0B1F3A] hover:border-[#2563EB]/40 hover:text-[#2563EB]"
+                          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-[#0B1536] hover:border-[#7C3AED]/40"
                         >
                           {copied ? (
                             <>
-                              <Check className="h-3.5 w-3.5 text-[#2563EB]" aria-hidden="true" />
+                              <Check className="h-3.5 w-3.5 text-[#15803D]" aria-hidden="true" />
                               Copied
                             </>
                           ) : (

@@ -41,23 +41,17 @@ export default function FloatingWidgets() {
         )}
       </AnimatePresence>
 
-      <div className="relative">
-        <span
-          className="animate-wa-pulse pointer-events-none absolute inset-0 rounded-full bg-[#2563EB]/40"
-          aria-hidden="true"
-        />
-        <a
-          href={waUrl || '#contact'}
-          {...(waUrl ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-          aria-label={waUrl ? 'Chat with Dynamic Media on WhatsApp' : 'Contact Dynamic Media via WhatsApp form'}
-          className="btn-primary relative inline-flex items-center gap-2.5 rounded-full px-4 py-3 text-sm font-semibold"
-        >
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/20 text-white">
-            <WhatsAppIcon className="h-4 w-4" aria-hidden="true" />
-          </span>
-          <span className="hidden sm:inline">WhatsApp Us</span>
-        </a>
-      </div>
+      <a
+        href={waUrl || '#contact'}
+        {...(waUrl ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        aria-label={waUrl ? 'Chat with Dynamic Media on WhatsApp' : 'Contact Dynamic Media via WhatsApp form'}
+        className="btn-gold relative inline-flex items-center gap-2.5 rounded-full px-4 py-3 text-sm font-bold"
+      >
+        <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#0B1536] text-[#FFD43B]">
+          <WhatsAppIcon className="h-4 w-4" aria-hidden="true" />
+        </span>
+        <span className="hidden sm:inline">WhatsApp Us</span>
+      </a>
     </div>
   )
 }
